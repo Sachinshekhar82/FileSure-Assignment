@@ -1,5 +1,5 @@
 1.Act as a senior frontend engineer and product architect.
-
+---
 I am building a company search application for a FileSure internship assessment. FileSure is a platform for accessing Indian company and LLP records. The target users are Chartered Accountants, lawyers and business owners.
 
 The supplied companies.csv contains 600 synthetic company records with these columns:
@@ -46,9 +46,8 @@ First inspect the actual CSV and report:
 
 Do not implement the application yet. Present the plan first so I can review your decisions.
 
-Keep the architecture understandable enough for me to explain and modify during a live interview.
 2.Proceed with the approved client-side architecture.
-
+--
 Initialize a React + TypeScript application using Vite and configure Tailwind CSS using compatible package versions.
 
 Install Fuse.js, Papa Parse, Lucide React and Vitest. Add any necessary TypeScript definitions.
@@ -98,6 +97,7 @@ Do not overengineer the project. Avoid Redux, unnecessary global state and unnec
 Run the application locally and resolve initialization errors. Explain the purpose of each major folder and list the files created.
 
 3.Implement the data ingestion layer.
+---
 
 Load the original companies.csv using Papa Parse and convert every valid row into a strongly typed Company object.
 
@@ -133,6 +133,7 @@ Write tests for missing old names, invalid rows, duplicate names, numeric conver
 Run the tests and verify that all 600 supplied records are available.
 
 4.Implement a pure and independently testable query normalization module.
+---
 
 Company names can be entered in different forms, so normalization should handle:
 
@@ -164,8 +165,9 @@ Create unit tests demonstrating the normalization behavior.
 
 Explain which transformations are safe and which transformations could create false matches.
 5.
-Implement the core search engine in src/lib/searchEngine.ts.
 
+Implement the core search engine in src/lib/searchEngine.ts.
+---
 Use a hybrid ranking approach rather than relying entirely on Fuse.js.
 
 Search across:
@@ -212,9 +214,9 @@ Keep search logic independent of React components.
 Add tests for exact matches, old-name matches, spelling mistakes, abbreviations, duplicate names, company numbers, unrelated queries and combined filters.
 
 Explain the ranking algorithm and why it is suitable for 600 company records.
-6.
-Implement useCompanySearch and connect it to the data-loading layer.
 
+6.Implement useCompanySearch and connect it to the data-loading layer.
+----
 Manage:
 - Search query
 - Selected state
@@ -247,7 +249,7 @@ Use safe URL encoding and handle invalid URL filter values gracefully.
 Write integration tests for the search-state behavior.
 
 7.Now build the complete production-quality frontend.
-
+---
 Design it as if it were going live on FileSure tomorrow for Chartered Accountants, lawyers and business owners.
 
 Visual direction:
@@ -293,6 +295,7 @@ Implement the components using the existing search engine rather than rewriting 
 
 8. Review the application from the perspective of a first-time user who has received no instructions.
 
+   
 Improve these states:
 
 1. Initial empty search:
@@ -326,9 +329,9 @@ Make the search input keyboard accessible and support Enter to search and Escape
 Do not add fake features or buttons that have no working functionality.
 
 Test every state manually and report the outcome.
-9.
-Perform a responsive design and accessibility review of the existing application.
 
+Perform a responsive design and accessibility review of the existing application.
+---
 Test these viewport widths:
 320px
 375px
